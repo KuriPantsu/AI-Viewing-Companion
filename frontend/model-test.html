@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101826" />
+    <script src="/theme.js"></script>
+    <title>角色动作测试 · 同看</title>
+  </head>
+  <body>
+    <main class="workbench">
+      <header class="page-heading">
+        <h1>角色动作测试</h1>
+        <div class="preview-actions">
+          <a href="/">同看播放器 <span aria-hidden="true">↗</span></a>
+          <button id="language-toggle" class="icon-button" type="button" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换到浅色主题"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#sun"/></svg></button>
+        </div>
+      </header>
+      <section class="model-panel" aria-labelledby="model-name">
+        <div class="stage" id="preview" data-role="肥宅鱼" data-emotion="idle" role="img" aria-label="肥宅鱼全身模型">
+          <div class="frame">
+            <canvas width="627" height="627"></canvas>
+          </div>
+        </div>
+        <div class="controls">
+          <h2 id="model-name">肥宅鱼 <small>V2</small></h2>
+          <fieldset id="expressions" disabled>
+            <legend>陪看动作</legend>
+            <div class="buttons">
+              <button type="button" data-emotion="idle" aria-pressed="true">待机</button>
+              <button type="button" data-emotion="listening" aria-pressed="false">侧头倾听</button>
+              <button type="button" data-emotion="thinking" aria-pressed="false">思考</button>
+              <button type="button" data-emotion="ready" aria-pressed="false">准备开口</button>
+              <button type="button" data-emotion="happy" aria-pressed="false">开心</button>
+              <button type="button" data-emotion="sad" aria-pressed="false">难过</button>
+              <button type="button" data-emotion="doubtful" aria-pressed="false">疑惑</button>
+              <button type="button" data-emotion="surprised" aria-pressed="false">惊讶</button>
+              <button type="button" data-emotion="petted" aria-pressed="false">被摸到</button>
+            </div>
+            <label class="idle-option"><input id="tail-motion" type="checkbox" checked />摇动鱼尾</label>
+            <label class="idle-option"><input id="idle-motion" type="checkbox" />播放呼吸和眨眼</label>
+            <label class="mouth-option" for="mouth-opening">说话口型</label>
+            <input id="mouth-opening" type="range" min="0" max="1" step=".05" value="0" />
+          </fieldset>
+          <p id="status" role="status">正在加载模型…</p>
+          <a id="retry" href="./model-test.html" hidden>重新加载</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/model-test.ts"></script>
+  </body>
+</html>

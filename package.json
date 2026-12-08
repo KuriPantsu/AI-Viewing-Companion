@@ -1,0 +1,21 @@
+{
+  "name": "ai-viewing-companion",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test frontend/tests/*.test.ts"
+  },
+  "dependencies": {
+    "@doki-land/live2d-renderer": "0.1.0",
+    "@videojs/html": "10.5.0"
+  },
+  "devDependencies": {
+    "@webgpu/types": "0.1.74",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
+}

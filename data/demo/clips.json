@@ -1,0 +1,12 @@
+{
+  "video_id":"demo-keys", "source_version":"1", "title":"钥匙去了哪里", "duration_seconds":60,
+  "clips":[
+    {"clip_id":"clip-000-004","start_seconds":0,"end_seconds":4,"visual_description":"房间的桌面上放着一把钥匙。"},
+    {"clip_id":"clip-004-012","start_seconds":4,"end_seconds":12,"visual_description":"甲经过桌子旁边。随后钥匙不在桌上了。画面没有显示拿取动作，不能确定是谁拿走了钥匙。"},
+    {"clip_id":"clip-012-020","start_seconds":12,"end_seconds":20,"visual_description":"镜头停留在空桌面，未出现新的线索。"},
+    {"clip_id":"clip-020-037","start_seconds":20,"end_seconds":37,"visual_description":"没有新的拿取证据，钥匙去向仍不明确。"},
+    {"clip_id":"clip-037-040","start_seconds":37,"end_seconds":40,"transcript":"乙：是我拿去开门了。","visual_description":"乙拿出钥匙并承认自己拿走。此前甲曾经过桌边，但那并不证明甲拿走钥匙。"},
+    {"clip_id":"clip-040-045","start_seconds":40,"end_seconds":45,"visual_description":"乙仍拿着钥匙，没有新的事件。"},
+    {"clip_id":"clip-045-060","start_seconds":45,"end_seconds":60,"visual_description":"画面保持在乙展示钥匙的结尾场景，没有新的事件。"}
+  ]
+}

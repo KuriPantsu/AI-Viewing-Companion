@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101826" />
+    <script src="/theme.js"></script>
+    <title>同看 · AI Viewing Companion</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="toolbar">
+        <div class="brand" aria-label="同看 Watch Along">
+          <i class="brand-mark" aria-hidden="true"></i>
+          <span>同看</span><small lang="en">Watch Along</small>
+        </div>
+        <div class="toolbar-actions">
+          <button id="choose-file"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#folder"/></svg><span class="action-name">打开视频</span></button>
+          <button popovertarget="network-open"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#link"/></svg><span class="action-name">网络视频</span></button>
+          <button class="icon-button" popovertarget="settings" aria-label="设置" title="设置"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#sliders"/></svg></button>
+          <button id="language-toggle" class="icon-button" type="button" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换到浅色主题"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#sun"/></svg></button>
+        </div>
+        <input id="file-input" type="file" accept="video/*,.mkv,.mov,.mp4,.webm,.m4v" hidden />
+        <form id="network-open" popover>
+          <label for="network-url">哔哩哔哩视频链接或 BV 号</label>
+          <input id="network-url" type="text" required placeholder="https://www.bilibili.com/video/BV…" spellcheck="false" />
+          <div class="network-actions"><button type="button" id="bili-example">试播《努努也要吃炸猪排？》</button><button type="submit">打开链接</button></div>
+        </form>
+        <section id="settings" popover aria-labelledby="settings-heading">
+          <header><h2 id="settings-heading">陪看设置</h2><button popovertarget="settings" popovertargetaction="hide" aria-label="关闭设置">×</button></header>
+          <form id="deepseek-config" method="post"></form>
+          <fieldset class="volume-mixer"><legend>播放音量</legend>
+            <div class="volume-row"><label for="voice-volume">陪看语音</label><input id="voice-volume" type="range" min="0" max="100" value="100" /><span id="voice-volume-value" aria-hidden="true">100%</span></div>
+          </fieldset>
+          <div class="persona-setting"><span>陪看人设</span><button type="button" data-edit-persona><span id="settings-persona">选择角色卡</span> · 编辑</button></div>
+          <a class="model-test-link" href="/model-test.html" target="_blank" rel="noopener">角色动作测试 <span aria-hidden="true">↗</span></a>
+          <label>对话模式<select id="method"><option id="vision-method" value="V" hidden disabled>图文陪看 · 随播放记小记</option><option value="mock" selected>模拟练习</option><option value="B">B · 摘要问答</option><option value="C">C · 事件记忆</option></select></label>
+          <label>回答音色<select id="voice"><option value="stella">海星 · 女声</option><option value="tide">暗潮 · 男声</option></select></label>
+          <label>录音设备<select id="microphone" aria-label="录音设备"></select></label>
+          <p class="service-note" id="mic-used"></p>
+          <label>通话时开口自动打断<input id="auto-interrupt" type="checkbox" checked /></label>
+          <label>同好接梗与示例短片评论<input id="auto-comment" type="checkbox" checked /></label>
+          <label>自动朗读回答和评论<input id="auto-speak" type="checkbox" checked /></label>
+          <div class="service-info"><span id="connection" role="status">正在连接</span></div>
+          <div class="settings-actions"><button id="refresh-status">刷新连接</button><button id="prepare">准备当前片段</button></div>
+          <p class="service-note">视频留在本机。B、C 的问答与主动评论，以及语音识别和朗读使用 DeepSeek。</p>
+        </section>
+      </header>
+      <main class="workspace">
+        <header class="film-heading">
+          <div class="film-info">
+            <span class="source"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#film"/></svg><span id="source-label">原创示例短片</span></span>
+            <h1 id="film-title">钥匙去了哪里</h1>
+          </div>
+          <div class="film-meta">
+            <button type="button" id="view-toggle" popovertarget="view-options" hidden>陪看方式</button>
+            <span id="playback-state">加载中</span>
+            <span class="time"><b id="current-time">00:00</b><span aria-hidden="true"> / </span><span id="total-time">01:00</span></span>
+          </div>
+        </header>
+        <section class="viewing" aria-labelledby="film-title">
+          <div id="download-slot">
+            <div id="download-feedback" hidden>
+              <div class="download-heading"><span id="network-status" role="status"></span><span id="download-size"></span></div>
+              <progress id="download-bar" aria-labelledby="network-status" aria-describedby="download-size" hidden></progress>
+            </div>
+          </div>
+          <div class="screen-wrap">
+            <media-i18n>
+              <video-player>
+                <viewing-video-skin>
+                  <video id="video" playsinline preload="metadata" aria-label="视频播放器"></video>
+                  <div id="pet-layer" slot="pet" hidden>
+                    <button type="button" id="pet-handle" aria-label="摸摸肥宅鱼" aria-keyshortcuts="Shift+F10" aria-controls="pet-menu" title="轻点互动，按住拖动，右键打开菜单"></button>
+                    <div id="pet-menu" role="menu" aria-label="桌宠菜单" hidden>
+                      <button type="button" role="menuitem" id="pet-close">关闭桌宠模式</button>
+                    </div>
+                  </div>
+                </viewing-video-skin>
+              </video-player>
+            </media-i18n>
+            <div id="video-error" class="video-error" role="alert" hidden></div>
+          </div>
+          <form id="view-options" popover>
+            <header><strong>这条视频怎么陪看</strong><button type="button" popovertarget="view-options" popovertargetaction="hide" aria-label="关闭陪看方式">×</button></header>
+            <label>陪看方式<select id="view-mode"><option value="auto">自动判断</option><option value="story">追番 · 随进度认识人物</option><option value="fan">同好 · 认角色和接梗</option></select></label>
+            <p id="view-reason"></p>
+            <fieldset id="view-episode"><legend>正片剧集归属</legend>
+              <label>作品<input id="view-series" maxlength="160" placeholder="独立视频可留空" /></label>
+              <div><label>季<input id="view-season" type="number" min="1" max="999" value="1" /></label>
+              <label>集<input id="view-number" type="number" min="1" max="9999" /></label></div>
+            </fieldset>
+            <p id="view-tags"></p><p id="view-profiles" role="status"></p>
+            <button type="submit">应用到这条视频</button>
+          </form>
+          <div class="local-tools" id="local-tools" hidden>
+            <label id="audio-engine-choice" hidden>原声识别
+              <select id="audio-engine"><option value="whisper">本机 Whisper</option><option value="deepseek">DeepSeek 官方 ASR（上传音频，按时计费）</option></select>
+            </label>
+            <button id="transcribe-film" hidden>转写原声</button>
+            <span id="audio-status" role="status"></span>
+            <a id="export-audio" hidden>导出原声 VTT</a>
+            <button id="load-subs">加载字幕</button>
+            <button id="read-embedded" hidden>读取内嵌字幕</button>
+            <span id="embedded-status" role="status"></span>
+            <a id="export-captions" hidden>导出字幕 VTT</a>
+            <input id="subs-input" type="file" accept=".ass,.ssa,.srt,.vtt" hidden />
+            <label id="sub-sync" hidden>字幕延后 <input id="sub-offset" type="number" step="0.1" value="0" aria-label="字幕延后秒数" /> 秒</label>
+            <button id="import-clips">导入片段资料</button><button id="load-demo">返回示例短片</button>
+            <input id="clips-input" type="file" accept="application/json,.json" hidden />
+            <span id="source-help"></span>
+          </div>
+        </section>
+        <aside class="companion" aria-labelledby="buddy-name conversation-heading">
+          <header class="buddy">
+            <span class="avatar" id="avatar" data-model-version="v2" data-emotion="idle" aria-hidden="true"><i class="projector"><b></b></i><canvas width="627" height="627"></canvas></span>
+            <div class="buddy-title">
+              <h2 id="chat-heading" aria-labelledby="buddy-name"><button class="buddy-edit" data-edit-persona aria-label="编辑陪看人设" title="编辑陪看人设"><span id="buddy-name">陪看伙伴</span><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#edit"/></svg></button></h2>
+              <button type="button" id="choose-live2d" hidden aria-label="选择 Live2D 角色" aria-haspopup="dialog" aria-controls="live2d-picker">Live2D 角色</button>
+              <button type="button" id="pet-toggle" aria-pressed="false" aria-controls="pet-layer" hidden>桌宠模式</button>
+              <span class="buddy-state" id="companion-state">待机</span>
+            </div>
+          </header>
+          <section id="viewing-call" aria-labelledby="call-heading" hidden>
+            <div class="call-heading"><h3 id="call-heading">语音通话</h3><span id="call-elapsed" aria-label="通话时长">00:00</span></div>
+            <p id="call-state" role="status">正在连接麦克风</p>
+            <div class="viewing-call-actions">
+              <button type="button" id="call-mute" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#mic"/></svg><span>静音</span></button>
+              <button type="button" id="call-interrupt"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#stop"/></svg>打断</button>
+              <button type="button" id="call-exit"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#phone"/></svg>退出语音聊天</button>
+            </div>
+            <p id="call-notice" class="notice" role="status" hidden></p>
+          </section>
+          <div class="chat-content">
+            <div class="chat-heading"><h3 id="conversation-heading"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#chat"/></svg>陪看对话</h3><span class="cutoff">只聊到 <strong id="chat-cutoff">00:00</strong></span></div>
+            <div id="messages" class="messages" role="log" aria-label="陪看对话" aria-live="polite" aria-relevant="additions">
+              <div id="welcome" class="welcome">
+                <p id="welcome-text">播放短片，看到想聊的地方就问我。</p>
+              </div>
+              <div id="transcript"></div>
+              <p id="thinking" hidden>正在整理线索…</p>
+            </div>
+            <div id="suggestions" class="suggestions" aria-label="示例问题">
+              <button data-question="是谁拿走了钥匙？">谁拿走了钥匙？<span aria-hidden="true">↗</span></button>
+              <button data-question="钥匙在哪里？">钥匙在哪里？<span aria-hidden="true">↗</span></button>
+              <button data-question="目前发生了什么？">回顾一下<span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="composer">
+            <form id="question-form">
+              <label class="sr-only" for="question">文字提问</label>
+              <textarea id="question" placeholder="聊聊刚刚看到的片段…" maxlength="1000" rows="1" title="Enter 发送，Shift + Enter 换行"></textarea>
+              <div class="composer-actions">
+                <button id="start-call" type="button" aria-label="和大肥鱼通话" title="和大肥鱼通话" aria-controls="viewing-call" disabled><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#phone"/></svg></button>
+                <button id="stop-voice" type="button" hidden aria-label="取消录音" title="取消录音"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#close"/></svg></button>
+                <canvas id="input-waveform" hidden aria-hidden="true"></canvas>
+                <button id="record" type="button" disabled aria-label="语音输入" aria-describedby="voice-state" title="语音输入"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#mic"/></svg></button>
+                <button id="send" type="submit" aria-label="发送问题" title="发送问题"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#send"/></svg></button>
+              </div>
+            </form>
+            <div class="voice-meta">
+              <p id="voice-state" class="voice-state" role="status">正在连接语音</p>
+              <button type="button" id="configure-key" class="key-shortcut" hidden>配置 DeepSeek</button>
+              <p id="active-mic" class="voice-state" hidden></p>
+            </div>
+            <p id="notice" class="notice" role="status" hidden></p>
+          </div>
+        </aside>
+        <div class="film-notes">
+          <section id="checkpoints" aria-labelledby="chapters-heading">
+            <h2 id="chapters-heading"><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#timeline"/></svg>剧情节点</h2>
+            <div class="chapters">
+              <button data-seek="5"><time>00:05</time><span>故事开场</span></button>
+              <button data-seek="20"><time>00:20</time><span>一条线索</span></button>
+              <button data-seek="45"><time>00:45</time><span>继续往后</span></button>
+            </div>
+          </section>
+          <details class="notes" open>
+            <summary><svg class="icon" aria-hidden="true"><use href="/ui-icons.svg#notes"/></svg><span>观影小记</span><span id="memory-count">0 条</span></summary>
+            <p id="coverage" class="coverage"></p>
+            <button id="prepare-more" hidden>准备这些片段</button>
+            <div id="memory-list"></div>
+          </details>
+        </div>
+      </main>
+    </div>
+    <dialog id="live2d-picker" aria-labelledby="live2d-heading">
+      <header><h2 id="live2d-heading">选择 Live2D 角色</h2><form method="dialog"><button aria-label="关闭角色选择">×</button></form></header>
+      <button type="button" data-version="v2" aria-pressed="true">肥宅鱼 V2</button>
+      <button type="button" data-version="v1" aria-pressed="false">肥宅鱼（初版）</button>
+      <p role="status"></p>
+    </dialog>
+    <dialog id="persona-editor" aria-labelledby="persona-heading">
+      <form>
+        <header><h2 id="persona-heading">自定义陪看人设</h2><button type="button" data-cancel aria-label="取消编辑">×</button></header>
+        <fieldset class="persona-fields">
+          <label>角色卡文件<select name="file" autofocus></select></label>
+          <label>角色名<input name="name" autocomplete="off" required /></label>
+          <label>身份与外形<textarea name="appearance" rows="3"></textarea></label>
+          <label>性格与兴趣<textarea name="personality" rows="3"></textarea></label>
+          <label>说话方式<textarea name="style" rows="3"></textarea></label>
+          <details id="role-notes" hidden><summary>文件中的其他设定</summary><p></p></details>
+          <p class="service-note">永久修改请编辑项目 roles 文件夹中的 Markdown。这里的改动只保存在当前标签页。</p>
+        </fieldset>
+        <p id="role-status" class="service-note" role="status" hidden></p>
+        <footer><button type="button" data-reset>还原所选原卡</button><button type="submit">保存人设</button></footer>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "GroupHead",
+      "Name": "Angle Z"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "GroupBody",
+      "Name": "Breath"
+    },
+    {
+      "Id": "ParamHand",
+      "GroupId": "GroupBody",
+      "Name": "Hand"
+    },
+    {
+      "Id": "ParamTailSwing",
+      "GroupId": "GroupBody",
+      "Name": "TailSwing"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "GroupFace",
+      "Name": "Eye Open R"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "GroupFace",
+      "Name": "Eye Open L"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "GroupFace",
+      "Name": "Eyeball X"
+    },
+    {
+      "Id": "ParamEyeSmile",
+      "GroupId": "GroupFace",
+      "Name": "Eye Smile"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "GroupFace",
+      "Name": "Brow R"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "GroupFace",
+      "Name": "Brow L"
+    },
+    {
+      "Id": "ParamMouthWidth",
+      "GroupId": "GroupFace",
+      "Name": "MouthWidth"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "GroupFace",
+      "Name": "Mouth Form"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "GroupFace",
+      "Name": "Mouth Open"
+    }
+  ],
+  "ParameterGroups": [
+    {
+      "Id": "GroupHead",
+      "GroupId": "",
+      "Name": "Head"
+    },
+    {
+      "Id": "GroupFace",
+      "GroupId": "",
+      "Name": "Face"
+    },
+    {
+      "Id": "GroupBody",
+      "GroupId": "",
+      "Name": "Body"
+    }
+  ],
+  "Parts": [
+    {
+      "Id": "PartMouth",
+      "Name": "PartMouth"
+    },
+    {
+      "Id": "PartBody",
+      "Name": "PartBody"
+    },
+    {
+      "Id": "PartTail",
+      "Name": "PartTail"
+    },
+    {
+      "Id": "PartSkirtSeam",
+      "Name": "PartSkirtSeam"
+    },
+    {
+      "Id": "PartArm0",
+      "Name": "PartArm0"
+    },
+    {
+      "Id": "PartArm1",
+      "Name": "PartArm1"
+    },
+    {
+      "Id": "PartArm2",
+      "Name": "PartArm2"
+    },
+    {
+      "Id": "PartEyeR",
+      "Name": "PartEyeR"
+    },
+    {
+      "Id": "PartBrowR",
+      "Name": "PartBrowR"
+    },
+    {
+      "Id": "PartLashR",
+      "Name": "PartLashR"
+    },
+    {
+      "Id": "PartEyeL",
+      "Name": "PartEyeL"
+    },
+    {
+      "Id": "PartBrowL",
+      "Name": "PartBrowL"
+    },
+    {
+      "Id": "PartLashL",
+      "Name": "PartLashL"
+    }
+  ]
+}

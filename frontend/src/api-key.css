@@ -1,0 +1,22 @@
+#deepseek-config {
+  margin: 14px 0; padding: 11px 12px; border: 1px solid var(--line, #b5c8c9);
+  border-radius: 10px; background: var(--surface, #fff);
+}
+.key-heading, .key-entry { display: flex; align-items: center; gap: 8px; }
+:is(#settings, #call-settings) .key-heading label { margin: 0 auto 0 0; font-size: 13px; font-weight: 600; }
+#key-status, #key-hint, .key-managed-hint { font-size: 12px; color: var(--secondary, #546c72); }
+#deepseek-config .key-edit, .key-shortcut {
+  padding: 3px 0; border: 0; background: transparent; color: var(--accent, #126d80);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.key-entry { margin: 9px 0 5px; }
+#deepseek-key {
+  flex: 1; min-width: 0; width: 100%; height: 34px; padding: 0 9px;
+  border: 1px solid var(--line-strong, #b4c8c7); border-radius: 7px;
+  color: inherit; background: var(--raised, #fff); font: inherit; font-size: 14px;
+}
+#deepseek-config .key-save {
+  min-height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--action-blue, #186f77);
+  color: white; font-size: 13px; white-space: nowrap;
+}
+.key-error { margin: 6px 0 0; font-size: 12px; color: var(--notice-ink, #864c30); }

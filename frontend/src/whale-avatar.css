@@ -1,0 +1,24 @@
+#choose-live2d {
+  flex: none; padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: 550;
+  color: inherit; background: var(--raised, #f8fcfa); border: 1px solid var(--line, #adc2c3);
+}
+#live2d-picker {
+  inset: 0; margin: auto; width: min(320px, calc(100% - 32px)); padding: 18px;
+  border: 1px solid var(--line, #adc2c3); border-radius: 14px;
+  background: var(--panel, #f8fcfa); color: var(--ink, #223f48); box-shadow: 0 14px 48px #17263835;
+}
+#live2d-picker::backdrop { background: #11243455; }
+#live2d-picker header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; }
+#live2d-picker h2 { font-size: 17px; }
+#live2d-picker header button { padding: 2px 8px; font-size: 20px; }
+#live2d-picker button[data-version] {
+  width: 100%; margin-top: 5px; padding: 9px 12px; text-align: left;
+  border: 1px solid var(--line, #b5c8c9); border-radius: 8px; color: inherit; background: transparent;
+}
+#live2d-picker button[aria-pressed="true"] {
+  border-color: var(--accent, #186754); background: var(--raised, #e0f1ea); font-weight: 650;
+}
+#live2d-picker button[aria-pressed="true"]::after { content: '✓'; float: right; }
+#live2d-picker [role="status"]:not(:empty) { margin-top: 10px; font-size: 13px; }
+[data-model-version="v2"] { --whale-portrait: url('/models/feizhaiyu-v2/portrait.png'); }
+[data-model-version="v1"] { --whale-portrait: url('../../art/feizhaiyu/portrait.png'); }

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1250" viewBox="0 0 1280 1250" role="img" aria-labelledby="title desc">
+<title id="title">同看 · 陪看助手完整流程图</title>
+<desc id="desc">本地文件或哔哩哔哩视频产生画面、转写和字幕。V、B、C 三种模式按播放进度提供证据。角色根据证据回答并可选朗读。钥匙短片有独立的主动评论。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L9 5 L0 10 L2 5 Z" fill="#52716f"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1250" rx="0" fill="#f8faf7" stroke="none" stroke-width="1.5"/>
+<text x="48" y="64" font-size="41" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">同看 · 陪看助手完整流程图</text>
+<text x="49" y="103" font-size="21" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">从打开一部影片，到肥宅鱼依据当前进度回答或开口。</text>
+<path d="M430 172 H484" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858 209 V231 H236 V249" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 231 V249" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858 231 H1044 V249" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="133" width="380" height="77" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="68" y="166" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#056b62">打开影片</text>
+<text x="68" y="197" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">本地文件或哔哩哔哩 BV 链接</text>
+<rect x="492" y="133" width="740" height="77" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="512" y="166" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">本机播放器维护当前播放时间 t</text>
+<text x="512" y="197" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">B 站视频先缓存到本机。短片可自动准备字幕和原声转写。</text>
+<rect x="48" y="255" width="376" height="119" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="68" y="288" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">画面</text>
+<text x="68" y="319" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">V 模式按 15 秒分段，</text>
+<text x="68" y="346" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">每段取最多 5 张静帧。</text>
+<rect x="452" y="255" width="376" height="119" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="472" y="288" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">影片原声</text>
+<text x="472" y="319" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">FFmpeg 读取音轨。默认本机 Whisper</text>
+<text x="472" y="346" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">识别，也可选 DeepSeek 分段转写。</text>
+<rect x="856" y="255" width="376" height="119" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="876" y="288" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">参考字幕</text>
+<text x="876" y="319" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">优先使用已选外挂字幕。否则提取</text>
+<text x="876" y="346" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">内封文本轨，再尝试画面文字识别。</text>
+<path d="M236 374 V398 H1044 V374" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M640 374 V420" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="239" y="426" width="802" height="51" rx="9" fill="#e8efea" stroke="#bfcec6" stroke-width="1.5"/>
+<text x="266" y="459" font-size="20" font-weight="600" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">V 使用画面和文字，B/C 使用带时间的对白、字幕或手工片段 JSON</text>
+<path d="M640 477 V492 H236 V511" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 492 V511" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 492 H1044 V511" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="518" width="376" height="152" rx="12" fill="#e2f2eb" stroke="#79b7a5" stroke-width="1.5"/>
+<text x="68" y="551" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#056b62">V　图文陪看 · 默认</text>
+<text x="68" y="582" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">DeepSeek 看静帧，结合可用的原声</text>
+<text x="68" y="609" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">转写与字幕写小记，缓存在本机。</text>
+<text x="68" y="636" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">每段播完后，小记才可用于问答。</text>
+<rect x="452" y="518" width="376" height="152" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="472" y="551" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">B　摘要问答</text>
+<text x="472" y="582" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">按需把完整文本片段写成摘要。</text>
+<text x="472" y="609" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">提问时保留最近一段，并选取</text>
+<text x="472" y="636" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">与问题相关的摘要，最多 8 段。</text>
+<rect x="856" y="518" width="376" height="152" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="876" y="551" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">C　事件记忆</text>
+<text x="876" y="582" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">从文本片段提取事实、推测和未知。</text>
+<text x="876" y="609" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">后续揭示追加事件版本。证据不足时，</text>
+<text x="876" y="636" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">再查当时可用的对白或画面描述。</text>
+<path d="M236 670 V697 H1044 V670" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M640 670 V697" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M391 697 V727" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="734" width="686" height="97" rx="12" fill="#e2f2eb" stroke="#79b7a5" stroke-width="1.5"/>
+<text x="68" y="767" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#056b62">按提问时间 t 检索证据</text>
+<text x="68" y="798" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">只读同一影片、同一资料版本里，结束时间 ≤ t 的片段。</text>
+<path d="M815 785 H742" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="822" y="734" width="410" height="97" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="842" y="767" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">观众提问，播放器暂停</text>
+<text x="842" y="798" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">打字，或按住麦克风说话后转成文字。</text>
+<path d="M391 831 V862" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="869" width="686" height="122" rx="12" fill="#ffffff" stroke="#c7d5d0" stroke-width="1.5"/>
+<text x="68" y="902" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#18332f">用证据和角色卡作答</text>
+<text x="68" y="933" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">DeepSeek 返回回答、引用和情绪，后端校验引用来源。</text>
+<text x="68" y="960" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">单独问名字或外形时，可直接读取角色卡作答。</text>
+<rect x="778" y="869" width="454" height="122" rx="12" fill="#fff1db" stroke="#d6b383" stroke-width="1.5"/>
+<text x="798" y="902" font-size="23" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#885218">示例短片另有主动评论</text>
+<text x="798" y="933" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">自然播过钥匙短片 40 秒且交互空闲时，</text>
+<text x="798" y="960" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">按 37–40 秒的原始片段接一句，影片继续。</text>
+<path d="M391 991 V1014" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1005 991 V1014" fill="none" stroke="#52716f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="1021" width="1184" height="78" rx="12" fill="#163d35" stroke="none" stroke-width="1.5"/>
+<text x="68" y="1054" font-size="24" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#ffffff">肥宅鱼回应</text>
+<text x="68" y="1083" font-size="20" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#e9f3ef">显示文字和表情，剧情回答可展开时间戳证据。开启朗读后，用 TTS 播放语音，Live2D 嘴型随音量变化。</text>
+<text x="48" y="1150" font-size="22" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#056b62">跳转与重播</text>
+<text x="48" y="1183" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">快进后，V 从落点所在区间继续处理。</text>
+<text x="48" y="1211" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">回退后，隐藏后段证据和聊天，停止旧语音，保留缓存。</text>
+<text x="692" y="1150" font-size="22" font-weight="700" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#056b62">专用试播入口</text>
+<text x="692" y="1183" font-size="19" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">钥匙示例可选固定台词的模拟模式。</text>
+<text x="692" y="1211" font-size="18" font-weight="400" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" fill="#3d5957">《水星领航员》开场试片用预先准备的帧和字幕生成小记。</text>
+</svg>

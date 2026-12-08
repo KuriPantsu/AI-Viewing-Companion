@@ -1,0 +1,234 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "GroupHead",
+      "Name": "Angle Z"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "GroupBody",
+      "Name": "Breath"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "GroupFace",
+      "Name": "Eye Open L"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "GroupFace",
+      "Name": "Eye Open R"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "GroupFace",
+      "Name": "Brow L"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "GroupFace",
+      "Name": "Brow R"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "GroupFace",
+      "Name": "Mouth Open"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "GroupFace",
+      "Name": "Mouth Form"
+    },
+    {
+      "Id": "ParamNeutralInk",
+      "GroupId": "GroupBody",
+      "Name": "NeutralInk"
+    },
+    {
+      "Id": "ParamPaintThinking",
+      "GroupId": "GroupBody",
+      "Name": "PaintThinking"
+    },
+    {
+      "Id": "ParamPaintHappy",
+      "GroupId": "GroupBody",
+      "Name": "PaintHappy"
+    },
+    {
+      "Id": "ParamPaintSurprised",
+      "GroupId": "GroupBody",
+      "Name": "PaintSurprised"
+    },
+    {
+      "Id": "ParamPaintDoubtful",
+      "GroupId": "GroupBody",
+      "Name": "PaintDoubtful"
+    },
+    {
+      "Id": "ParamPaintSad",
+      "GroupId": "GroupBody",
+      "Name": "PaintSad"
+    }
+  ],
+  "ParameterGroups": [
+    {
+      "Id": "GroupHead",
+      "GroupId": "",
+      "Name": "Head"
+    },
+    {
+      "Id": "GroupFace",
+      "GroupId": "",
+      "Name": "Face"
+    },
+    {
+      "Id": "GroupBody",
+      "GroupId": "",
+      "Name": "Body"
+    }
+  ],
+  "Parts": [
+    {
+      "Id": "PartBody",
+      "Name": "PartBody"
+    },
+    {
+      "Id": "PartFringe",
+      "Name": "PartFringe"
+    },
+    {
+      "Id": "PartBrowRIdle",
+      "Name": "PartBrowRIdle"
+    },
+    {
+      "Id": "PartBrowRThinking",
+      "Name": "PartBrowRThinking"
+    },
+    {
+      "Id": "PartBrowRHappy",
+      "Name": "PartBrowRHappy"
+    },
+    {
+      "Id": "PartBrowRSurprised",
+      "Name": "PartBrowRSurprised"
+    },
+    {
+      "Id": "PartBrowRDoubtful",
+      "Name": "PartBrowRDoubtful"
+    },
+    {
+      "Id": "PartBrowRSad",
+      "Name": "PartBrowRSad"
+    },
+    {
+      "Id": "PartBrowLIdle",
+      "Name": "PartBrowLIdle"
+    },
+    {
+      "Id": "PartBrowLThinking",
+      "Name": "PartBrowLThinking"
+    },
+    {
+      "Id": "PartBrowLHappy",
+      "Name": "PartBrowLHappy"
+    },
+    {
+      "Id": "PartBrowLSurprised",
+      "Name": "PartBrowLSurprised"
+    },
+    {
+      "Id": "PartBrowLDoubtful",
+      "Name": "PartBrowLDoubtful"
+    },
+    {
+      "Id": "PartBrowLSad",
+      "Name": "PartBrowLSad"
+    },
+    {
+      "Id": "PartEyeRIdle",
+      "Name": "PartEyeRIdle"
+    },
+    {
+      "Id": "PartEyeRThinking",
+      "Name": "PartEyeRThinking"
+    },
+    {
+      "Id": "PartEyeRHappy",
+      "Name": "PartEyeRHappy"
+    },
+    {
+      "Id": "PartEyeRSurprised",
+      "Name": "PartEyeRSurprised"
+    },
+    {
+      "Id": "PartEyeRDoubtful",
+      "Name": "PartEyeRDoubtful"
+    },
+    {
+      "Id": "PartEyeRSad",
+      "Name": "PartEyeRSad"
+    },
+    {
+      "Id": "PartEyeRLid",
+      "Name": "PartEyeRLid"
+    },
+    {
+      "Id": "PartEyeLIdle",
+      "Name": "PartEyeLIdle"
+    },
+    {
+      "Id": "PartEyeLThinking",
+      "Name": "PartEyeLThinking"
+    },
+    {
+      "Id": "PartEyeLHappy",
+      "Name": "PartEyeLHappy"
+    },
+    {
+      "Id": "PartEyeLSurprised",
+      "Name": "PartEyeLSurprised"
+    },
+    {
+      "Id": "PartEyeLDoubtful",
+      "Name": "PartEyeLDoubtful"
+    },
+    {
+      "Id": "PartEyeLSad",
+      "Name": "PartEyeLSad"
+    },
+    {
+      "Id": "PartEyeLLid",
+      "Name": "PartEyeLLid"
+    },
+    {
+      "Id": "PartMouthIdle",
+      "Name": "PartMouthIdle"
+    },
+    {
+      "Id": "PartMouthThinking",
+      "Name": "PartMouthThinking"
+    },
+    {
+      "Id": "PartMouthHappy",
+      "Name": "PartMouthHappy"
+    },
+    {
+      "Id": "PartMouthSurprised",
+      "Name": "PartMouthSurprised"
+    },
+    {
+      "Id": "PartMouthDoubtful",
+      "Name": "PartMouthDoubtful"
+    },
+    {
+      "Id": "PartMouthSad",
+      "Name": "PartMouthSad"
+    },
+    {
+      "Id": "PartMouthVoice",
+      "Name": "PartMouthVoice"
+    }
+  ]
+}

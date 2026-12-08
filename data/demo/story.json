@@ -1,0 +1,38 @@
+{
+  "video_id": "demo-keys",
+  "source_version": "1",
+  "title": "钥匙去了哪里",
+  "duration_seconds": 60,
+  "records": [
+    {
+      "record_id": "key-location-1", "event_id": "key-location", "video_id": "demo-keys", "source_version": "1",
+      "revision": 1, "entities": ["钥匙"], "claim": "桌面上放着一把钥匙。",
+      "available_at": 4, "status": "fact",
+      "evidence": [{"evidence_id": "frame-table", "start_seconds": 1, "end_seconds": 4, "text": "房间的桌面上有一把钥匙。"}]
+    },
+    {
+      "record_id": "key-taker-1", "event_id": "key-taker", "video_id": "demo-keys", "source_version": "1",
+      "revision": 1, "entities": ["甲", "钥匙"], "claim": "甲靠近过桌子，可能拿走了钥匙，但画面没有直接证明。",
+      "available_at": 12, "status": "hypothesis",
+      "evidence": [{"evidence_id": "frame-first-clue", "start_seconds": 9, "end_seconds": 12, "text": "甲经过桌边，随后钥匙不见了；拿取动作没有出现。"}]
+    },
+    {
+      "record_id": "key-location-2", "event_id": "key-location", "video_id": "demo-keys", "source_version": "1",
+      "revision": 2, "supersedes_id": "key-location-1", "entities": ["钥匙"], "claim": "钥匙已不在桌面，去向还不清楚。",
+      "available_at": 12, "status": "fact",
+      "evidence": [{"evidence_id": "frame-first-clue", "start_seconds": 9, "end_seconds": 12, "text": "甲经过桌边，随后钥匙不见了；拿取动作没有出现。"}]
+    },
+    {
+      "record_id": "key-taker-2", "event_id": "key-taker", "video_id": "demo-keys", "source_version": "1",
+      "revision": 2, "supersedes_id": "key-taker-1", "entities": ["甲", "乙", "钥匙"], "claim": "乙拿走了钥匙；先前关于甲的判断只是推测。",
+      "available_at": 40, "status": "fact",
+      "evidence": [{"evidence_id": "frame-reveal", "start_seconds": 37, "end_seconds": 40, "text": "乙展示钥匙，并承认自己为开门拿走了它。"}]
+    },
+    {
+      "record_id": "key-location-3", "event_id": "key-location", "video_id": "demo-keys", "source_version": "1",
+      "revision": 3, "supersedes_id": "key-location-2", "entities": ["乙", "钥匙"], "claim": "钥匙现在在乙手里。",
+      "available_at": 40, "status": "fact",
+      "evidence": [{"evidence_id": "frame-reveal", "start_seconds": 37, "end_seconds": 40, "text": "乙展示钥匙，并承认自己为开门拿走了它。"}]
+    }
+  ]
+}

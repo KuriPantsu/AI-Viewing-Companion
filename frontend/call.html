@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#edf4f3" />
+  <title>大肥鱼 · 语音通话</title>
+</head>
+<body>
+  <main class="phone">
+    <header class="masthead">
+      <span class="line-name"><svg aria-hidden="true"><use href="/ui-icons.svg#phone"/></svg>语音通话</span>
+      <div class="call-tools">
+        <button id="settings-button" popovertarget="call-settings"><svg aria-hidden="true"><use href="/ui-icons.svg#sliders"/></svg>通话设置</button>
+        <button id="language-toggle" class="icon-button" type="button" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+      </div>
+    </header>
+    <section class="console" aria-labelledby="contact">
+      <div class="stage">
+        <header><h1 id="contact">大肥鱼</h1><button type="button" id="choose-live2d" aria-label="选择 Live2D 角色" aria-haspopup="dialog" aria-controls="live2d-picker">Live2D 角色</button><span id="timer" aria-label="通话时长">00:00</span></header>
+        <div id="whale" data-model-version="v2" data-role="肥宅鱼" data-emotion="idle" role="img" aria-label="大肥鱼">
+          <canvas width="627" height="627"></canvas>
+        </div>
+        <div class="controls">
+          <p class="status" role="status"><i aria-hidden="true"></i><span id="state">准备拨打</span></p>
+          <div class="actions">
+            <button id="mute" hidden aria-pressed="false"><svg aria-hidden="true"><use href="/ui-icons.svg#mic"/></svg><span>静音</span></button>
+            <button id="dial"><svg aria-hidden="true"><use href="/ui-icons.svg#phone"/></svg><span>拨打电话</span></button>
+            <button id="interrupt" hidden><svg aria-hidden="true"><use href="/ui-icons.svg#stop"/></svg>打断</button>
+          </div>
+        </div>
+      </div>
+      <section class="conversation" aria-labelledby="log-title">
+        <header><h2 id="log-title">通话记录</h2><svg aria-hidden="true"><use href="/ui-icons.svg#chat"/></svg></header>
+        <p id="hint">接通后直接说话，停顿片刻，大肥鱼就会接话。</p>
+        <div id="log" role="log" aria-live="polite" aria-label="本次通话内容"></div>
+        <p id="notice" role="status" hidden></p>
+      </section>
+    </section>
+  </main>
+    <dialog id="live2d-picker" aria-labelledby="live2d-heading">
+      <header><h2 id="live2d-heading">选择 Live2D 角色</h2><form method="dialog"><button aria-label="关闭角色选择">×</button></form></header>
+      <button type="button" data-version="v2" aria-pressed="true">肥宅鱼 V2</button>
+      <button type="button" data-version="v1" aria-pressed="false">肥宅鱼（初版）</button>
+      <p role="status"></p>
+    </dialog>
+  <section id="call-settings" popover>
+    <header><h2>通话设置</h2><button popovertarget="call-settings" popovertargetaction="hide" aria-label="关闭通话设置">×</button></header>
+    <form id="deepseek-config" method="post"></form>
+    <div class="volume-row"><label for="voice-volume">陪看语音</label><input id="voice-volume" type="range" min="0" max="100" value="100" /><span id="voice-volume-value" aria-hidden="true">100%</span></div>
+    <label>录音设备<select id="microphone"></select></label>
+    <p id="device"></p>
+    <label>大肥鱼的声音<select id="voice"><option value="stella">海星 · 女声</option><option value="tide">暗潮 · 男声</option></select></label>
+    <label class="interrupt-setting"><input id="auto-interrupt" type="checkbox" checked />开口自动打断</label>
+  </section>
+  <script type="module" src="/src/call/page.ts"></script>
+</body>
+</html>

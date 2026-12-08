@@ -1,0 +1,42 @@
+{
+  "Type": "Live2D Expression",
+  "FadeInTime": 0.24,
+  "FadeOutTime": 0.24,
+  "Parameters": [
+    {
+      "Id": "ParamAngleZ",
+      "Value": 6,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamNeutralInk",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamPaintThinking",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamPaintHappy",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamPaintSurprised",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamPaintDoubtful",
+      "Value": 1,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamPaintSad",
+      "Value": 0,
+      "Blend": "Overwrite"
+    }
+  ]
+}

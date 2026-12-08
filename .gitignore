@@ -1,0 +1,19 @@
+.venv/
+.uv-cache/
+.npm-cache/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+.artifacts/
+data/local/
+
+# 本地课程提案与分工记录
+/AI_Viewing_Companion_Proposal.pptx
+/AI_Viewing_Companion_Proposal_ZH.pptx
+/DEVELOPMENT_PLAN.md
