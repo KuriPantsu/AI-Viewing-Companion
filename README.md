@@ -1,12 +1,12 @@
-# 同看 · AI Viewing Companion
+# AI Viewing Companion
 
-同看是一个在 Mac 浏览器里运行的 AI 陪看助手。播放本地视频或 B 站视频时，你可以打字或开麦问「刚才发生了什么？」。Live2D 角色「肥宅鱼」会根据你已经看到的片段回答。你也可以单独给她打语音电话。
+**English** · [简体中文](README.zh-CN.md)
 
-「肥宅鱼」是默认角色卡。把自己的 Markdown 角色卡放进 `roles/`，就能在「陪看设置 → 陪看人设」里选用。使用肥宅鱼时，点名字旁的「Live2D 角色」可以切换 V2 或初版形象。接入自己的 Live2D 模型需要在前端适配。
+AI Viewing Companion runs in a browser on macOS. While watching a local video or a Bilibili stream, you can type “What just happened?” or ask out loud. Feizhaiyu (肥宅鱼), a Live2D character, answers using clues from the video up to your current playback position. You can also start a voice call without playing a video.
 
-## 首次启动
+## Quick start
 
-准备好 Python 3.11 或更高版本、uv、Node.js 24 或更高版本，以及 FFmpeg。在项目根目录打开终端，运行以下命令。
+Install Python 3.11 or later, uv, Node.js 24 or later, and FFmpeg. From the project root, run the following commands.
 
 ```sh
 uv sync --frozen
@@ -15,19 +15,40 @@ npm run build
 ./Start-Viewing-Companion.command
 ```
 
-浏览器会自动打开。以后直接双击 `Start-Viewing-Companion.command` 即可。使用时保持终端窗口打开，结束时按 `Ctrl+C` 停止服务。
+Your browser opens automatically. Click **EN** to switch the interface to English. Some content, including the scripted demo replies, remains in Chinese.
 
-## 怎么使用
+Keep the terminal window open while you use the app. Press `Ctrl+C` to stop the service. For future sessions, double-click `Start-Viewing-Companion.command`.
 
-1. **先试一段。** 内置的《钥匙短片》可以直接播放。没有 API Key 也能体验模拟问答。点「00:20 一条线索」，问「是谁拿走了钥匙？」，再点「00:45 继续往后」问一次，看看新出现的线索怎样改变答案。
-2. **连接 DeepSeek。** 点右上角的设置按钮，在「陪看设置」的 **DeepSeek API Key** 一栏粘贴自己的 Key，点「保存」。显示「已配置」后即可使用 AI 问答和语音，以后点「更换」可以更新。陪看和独立通话共用本机项目的 `.env` 文件，Git 会忽略它。API 调用由你的 DeepSeek 账户计费。
-3. **看自己的视频。** 点「打开视频」选择本地文件，或点「网络视频」粘贴 B 站链接或 BV 号。播放时可以打字提问，也可以点输入框旁的电话图标边看边聊。首次通话时允许浏览器使用麦克风。
-4. **只想语音聊天时，** 双击 `Start-Whale-Call.command`，点「拨打电话」。独立页面也可以在「通话设置」里填写或更换 Key。
+## Try the demo without an API key
 
-图文陪看会把选取的视频画面和相关文字发给 DeepSeek。使用语音通话或选择 DeepSeek 原声识别时，对应的录音或影片音频也会发送。
+The built-in short film (《钥匙短片》) uses scripted answers to show how playback position affects what the companion knows.
 
-## 致谢
+1. Click **00:20 A clue** and ask **“Who took the key?”**
+2. Click **00:45 Further along** and ask the same question again.
+3. Compare the answers to see which new clues changed the companion’s conclusion.
 
-「肥宅鱼」的造型参考了《大肥鱼人设图》三视图。[三视图来源（哔哩哔哩 UID 23315338）](https://space.bilibili.com/23315338) · [角色模型与预览](art/feizhaiyu/README.md)
+## Watch your own videos
 
-播放器使用 [Video.js](https://github.com/videojs/video.js)（Apache-2.0）。
+1. Open **Settings** in the upper-right corner. Under **Companion settings**, paste your **DeepSeek API Key** and click **Save**. Once the status reads **Configured**, you can use AI chat and voice calls. Click **Change** to replace the key.
+2. Click **Open video** to select a local file, or choose **Video link** and enter a Bilibili URL or BV ID.
+3. Type a question during playback or click the phone icon next to the message box to talk. Allow microphone access when your browser prompts you.
+
+For a standalone voice call, double-click `Start-Whale-Call.command` and click **Call**. You can also add or change your API key in **Call settings**.
+
+### Data and billing
+
+The viewing and calling features share an API key stored in the project’s local `.env` file, which Git ignores. DeepSeek bills API usage to your account.
+
+Visual Q&A sends selected video frames and relevant text to DeepSeek. Voice calls send microphone audio to DeepSeek. If you select DeepSeek for video audio recognition, the app also sends the relevant audio clips from the video.
+
+## Customize your companion
+
+Feizhaiyu is the default persona. To add your own, place a Markdown character card in `roles/` and select it under **Companion settings → Companion persona**.
+
+With Feizhaiyu selected, click **Live2D** next to her name to switch between V2 and the original model. Adding a custom Live2D model requires changes to the frontend.
+
+## Credits
+
+Feizhaiyu’s design is based on the three-view character sheet 《大肥鱼人设图》. See the [artist’s Bilibili profile (UID 23315338)](https://space.bilibili.com/23315338) and the [character models and previews](art/feizhaiyu/README.md).
+
+The video player uses [Video.js](https://github.com/videojs/video.js) under the Apache 2.0 license.
