@@ -4,6 +4,8 @@
 
 AI Viewing Companion runs in a browser on macOS. While watching a local video or a Bilibili stream, you can type “What just happened?” or ask out loud. Feizhaiyu (肥宅鱼), a Live2D character, answers using clues from the video up to your current playback position. You can also start a voice call without playing a video.
 
+[Watch the demo on YouTube](https://youtu.be/S4986FyEFXg) · [Read the final report (PDF)](docs/AI_Viewing_Companion_Final_Report.pdf)
+
 ## Quick start
 
 Install Python 3.11 or later, uv, Node.js 24 or later, and FFmpeg. From the project root, run the following commands.
